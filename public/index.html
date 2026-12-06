@@ -279,23 +279,33 @@ function removeItem(id) {
 
 /* ───────── 解析单个 ───────── */
 async function resolveOne(q) {
-  const r = await fetch("/api/resolve?q=" + encodeURIComponent(q));
-  const d = await r.json();
   const id = "it_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  if (d.ok && d.results && d.results.length) {
-    const h = d.results[0];
+  let d = null;
+  try {
+    const r = await fetch("/api/resolve?q=" + encodeURIComponent(q));
+    d = await r.json();
+  } catch (e) {
+    return { id, q, ts: Date.now(), ok: false, error: "网络超时，请重试" };
+  }
+  // 后端返回单个对象 {ok, nickname, follower, ...}
+  if (d && d.ok) {
     return {
       id, q, ts: Date.now(), ok: true,
-      nickname: h.nickname, unique_id: h.unique_id, sec_uid: h.sec_uid,
-      url: h.url, avatar: h.avatar, signature: h.signature,
-      follower_count: h.follower_count, aweme_count: h.aweme_count,
-      verified: h.verified, match: h.match, backend: d.backend, ms: d.ms,
+      nickname: d.nickname,
+      unique_id: d.unique_id,
+      sec_uid: d.sec_uid,
+      url: d.home,
+      avatar: d.avatar,
+      signature: d.signature,
+      follower_count: d.follower,
+      aweme_count: d.aweme,
+      verified: false,
+      match: 'exact',
     };
   }
   return {
     id, q, ts: Date.now(), ok: false,
-    error: d.error || "未找到该抖音号",
-    search_url: d.search_url,
+    error: (d && d.error) || "未找到该抖音号",
   };
 }
 
