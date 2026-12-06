@@ -83,7 +83,7 @@ exports.handler = async (event) => {
       nickname: u.nickname,
       unique_id: u.unique_id || u.short_id || q,
       sec_uid: u.sec_uid || '',
-      follower: u.follower_count || 0,
+      follower: u.follower_count || u.mplatform_followers_count || 0,
       following: u.following_count || 0,
       aweme: u.aweme_count || 0,
       like: u.total_favorited || 0,
