@@ -412,5 +412,16 @@ ta.addEventListener("keydown", e => {
 /* ───────── 启动 ───────── */
 load(); render(); resize();
 </script>
+
+  <style>
+    /* 隐藏 Netlify 免费徽章 */
+    #netlify-badge, .netlify-badge, [data-netlify-badge],
+    a[href*="netlify.com"],
+    a[href*="app.netlify.com"],
+    iframe[src*="netlify"] { display: none !important; visibility: hidden !important; opacity: 0 !important; }
+    /* Netlify 有时用 shadow DOM，覆盖通用 fixed 元素 */
+    body > a[href*="netlify"],
+    body > div[class*="badge"] { display: none !important; }
+  </style>
 </body>
 </html>
